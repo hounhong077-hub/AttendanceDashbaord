@@ -58,15 +58,6 @@
       visibility: visible;
       transition: opacity .75s ease, visibility .75s ease;
     }
-    #splash::before {
-      content: "";
-      position: absolute;
-      inset: 2.2%;
-      border: 2px solid rgba(120,225,255,.9);
-      border-radius: clamp(24px, 5vw, 58px);
-      box-shadow: 0 0 14px rgba(49,204,255,.75), inset 0 0 18px rgba(49,204,255,.12);
-      pointer-events: none;
-    }
     #splash::after {
       content: "";
       position: absolute;
@@ -84,13 +75,13 @@
       position: relative;
       z-index: 1;
       width: min(100%, 900px);
-      min-height: min(88vh, 900px);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(18px, 3.2vh, 34px);
-      padding: clamp(24px, 5vh, 56px) 16px;
+      gap: 0;
+      padding: 16px;
       text-align: center;
       animation: content-arrive .9s cubic-bezier(.2,.8,.2,1) both;
     }
@@ -126,25 +117,6 @@
       box-shadow: 0 0 28px rgba(56,211,255,.72), 0 0 76px rgba(0,128,255,.55);
       animation: logo-flash 2.1s ease-in-out infinite;
     }
-    .school-name-km {
-      margin: 0;
-      color: var(--white);
-      font-family: "Khmer OS Muol Light", "Khmer OS", "Noto Sans Khmer", sans-serif;
-      font-size: clamp(25px, 4.2vw, 43px);
-      line-height: 1.55;
-      font-weight: 700;
-      text-shadow: 0 2px 20px rgba(55,203,255,.5);
-    }
-    .school-name-en {
-      margin: -8px 0 0;
-      color: #f3faff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: clamp(15px, 2.15vw, 23px);
-      font-weight: 500;
-      letter-spacing: .045em;
-      line-height: 1.5;
-      text-shadow: 0 2px 16px rgba(55,203,255,.4);
-    }
 
     @keyframes content-arrive {
       from { opacity: 0; transform: translateY(18px) scale(.96); }
@@ -165,17 +137,12 @@
     @keyframes background-turn { to { transform: rotate(360deg); } }
 
     @media (max-width: 600px) {
-      #splash::before { inset: 2.5%; border-radius: 30px; }
-      .splash-content { min-height: 90dvh; gap: clamp(20px, 4vh, 30px); padding: 28px 12px; }
+      .splash-content { min-height: 100dvh; gap: 0; padding: 16px 12px; }
       .logo-stage { width: clamp(175px, 58vw, 245px); }
-      .school-name-km { font-size: clamp(23px, 6.4vw, 31px); line-height: 1.7; }
-      .school-name-en { max-width: 95%; margin-top: -10px; font-size: clamp(13px, 3.6vw, 17px); letter-spacing: .025em; }
     }
     @media (max-height: 620px) and (min-width: 601px) {
-      .splash-content { min-height: 94vh; gap: 12px; padding: 12px; }
+      .splash-content { min-height: 100vh; gap: 0; padding: 12px; }
       .logo-stage { width: min(42vh, 230px); }
-      .school-name-km { font-size: clamp(21px, 3.5vh, 30px); }
-      .school-name-en { font-size: clamp(13px, 2.2vh, 17px); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -194,8 +161,6 @@
           fetchpriority="high"
         >
       </div>
-      <h1 class="school-name-km">សាលាអន្តរជាតិ ចាន់ យុន</h1>
-      <p class="school-name-en">CHANN YUN INTERNATIONAL SCHOOL</p>
     </section>
   </main>
 
