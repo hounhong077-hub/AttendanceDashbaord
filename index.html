@@ -2,26 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <title>CYIS Attendance Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06172b">
+  <title>CYIS | User Login</title>
   <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png">
-  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec">
+  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png">
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071426;color:#edf7ff;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{text-align:center;padding:32px}.logo{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
-    p{color:#a9bfd4;margin:18px 0 22px}a{color:#4bd8e8}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06172b}
+    #cyis-app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#06172b}
+    #loading{position:fixed;inset:0;display:grid;place-items:center;color:#d8efff;font:14px system-ui,sans-serif;background:radial-gradient(ellipse at 50% 35%,#123b5d,#06172b 72%);z-index:2;pointer-events:none;transition:opacity .25s}
+    #loading.hidden{opacity:0}
+    .load-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;object-fit:contain;border-radius:50%;background:#fff;padding:4px}
+    .spinner{width:25px;height:25px;border:3px solid #ffffff30;border-top-color:#37c9f2;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    noscript{position:fixed;z-index:5;inset:auto 12px 12px;background:#102a43;color:white;padding:12px;border-radius:8px}
   </style>
-  <script>
-    // Send visitors straight to the existing Apps Script login screen.
-    window.location.replace("https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec");
-  </script>
 </head>
 <body>
-  <main>
-    <img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" alt="CYIS logo">
-    <p>Opening CYIS Attendance Login…</p>
-    <a href="https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec">Click here if you are not redirected automatically.</a>
-  </main>
+  <div id="loading"><div class="load-inner">
+    <img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" alt="CYIS">
+    <div class="spinner"></div>
+    <div>Loading CYIS User Login…</div>
+  </div></div>
+  <iframe id="cyis-app" title="CYIS Attendance System Login" src="https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <noscript>Please enable JavaScript to use CYIS Attendance System.</noscript>
+  <script>
+    const frame = document.getElementById('cyis-app');
+    const loading = document.getElementById('loading');
+    frame.addEventListener('load', () => {
+      loading.classList.add('hidden');
+      setTimeout(() => loading.remove(), 350);
+    });
+  </script>
 </body>
 </html>
