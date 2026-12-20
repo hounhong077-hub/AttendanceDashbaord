@@ -1,73 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071426" />
-  <meta name="description" content="Chann Yun International School — Attendance Management Portal" />
-  <title>CYIS | Attendance Portal</title>
-
-  <!-- Official CYIS logo — unchanged -->
-  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" />
-  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>CYIS Attendance Login</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png">
+  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec">
   <style>
-    :root { color-scheme: dark; --bg:#061326; --panel:#0d2038; --line:rgba(148,190,224,.16); --cyan:#42d7e8; --blue:#3987ff; --text:#eef7ff; --muted:#9eb2c8; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(ellipse at 50% 0%,#12375a 0%,#091d35 38%,var(--bg) 76%); display:flex; flex-direction:column; }
-    .topbar { width:min(1120px,calc(100% - 40px)); margin:0 auto; padding:26px 0; display:flex; align-items:center; gap:14px; }
-    .logo { width:54px; height:54px; object-fit:contain; border-radius:50%; background:#fff; padding:4px; box-shadow:0 0 28px rgba(66,215,232,.18); }
-    .brand h1 { margin:0; font-size:17px; letter-spacing:.08em; }
-    .brand p { margin:4px 0 0; color:var(--muted); font-size:11px; letter-spacing:.16em; }
-    .status { margin-left:auto; display:flex; align-items:center; gap:8px; color:#b7d7e8; font-size:12px; border:1px solid var(--line); border-radius:99px; padding:9px 13px; background:rgba(10,30,52,.55); }
-    .dot { width:7px; height:7px; border-radius:50%; background:#39d99b; box-shadow:0 0 10px #39d99b; }
-    main { flex:1; display:grid; place-items:center; padding:45px 20px 70px; }
-    .hero { width:min(760px,100%); text-align:center; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#8beaf2; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; border:1px solid rgba(66,215,232,.24); border-radius:99px; padding:9px 14px; background:rgba(27,114,143,.12); }
-    .hero-logo { width:112px; height:112px; object-fit:contain; border-radius:50%; padding:8px; background:white; margin:30px auto 22px; box-shadow:0 0 0 9px rgba(66,215,232,.055),0 0 60px rgba(57,135,255,.24); }
-    h2 { margin:0; font-size:clamp(30px,5vw,48px); line-height:1.12; letter-spacing:-.035em; }
-    .khmer { margin:12px 0 0; color:#c6d8e9; font-size:clamp(16px,2.5vw,20px); }
-    .sub { max-width:540px; margin:18px auto 0; color:var(--muted); line-height:1.7; font-size:14px; }
-    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:34px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border-radius:13px; font-weight:750; font-size:14px; text-decoration:none; transition:transform .18s ease,box-shadow .18s ease; }
-    .btn:hover { transform:translateY(-2px); }
-    .primary { color:#041322; background:linear-gradient(110deg,var(--cyan),#69b5ff); box-shadow:0 12px 35px rgba(48,164,220,.23); }
-    .secondary { color:#d9eafa; border:1px solid var(--line); background:rgba(13,32,56,.7); }
-    .arrow { font-size:18px; }
-    .note { margin:22px auto 0; color:#7f9ab4; font-size:11px; }
-    footer { width:min(1120px,calc(100% - 40px)); margin:0 auto; border-top:1px solid var(--line); padding:18px 0 24px; display:flex; justify-content:space-between; gap:12px; color:#7892ad; font-size:11px; }
-    @media(max-width:560px) { .topbar{width:calc(100% - 28px);padding:18px 0}.logo{width:46px;height:46px}.brand h1{font-size:14px}.brand p{font-size:9px}.status{font-size:0;padding:10px}.status .dot{width:8px;height:8px}main{padding:35px 18px 55px}.hero-logo{width:96px;height:96px}footer{width:calc(100% - 28px);flex-direction:column;text-align:center} }
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071426;color:#edf7ff;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{text-align:center;padding:32px}.logo{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
+    p{color:#a9bfd4;margin:18px 0 22px}a{color:#4bd8e8}
   </style>
+  <script>
+    // Send visitors straight to the existing Apps Script login screen.
+    window.location.replace("https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec");
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" alt="CYIS official logo" />
-    <div class="brand">
-      <h1>CHANN YUN INTERNATIONAL SCHOOL</h1>
-      <p>CYIS DIGITAL CAMPUS</p>
-    </div>
-    <div class="status"><span class="dot"></span> SCHOOL PORTAL</div>
-  </header>
-
   <main>
-    <section class="hero">
-      <div class="eyebrow">✦ &nbsp; SMART SCHOOL MANAGEMENT</div>
-      <img class="hero-logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" alt="Chann Yun International School logo" />
-      <h2>Attendance Management</h2>
-      <p class="khmer">ប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស</p>
-      <p class="sub">Welcome to the Chann Yun International School digital campus. Continue to the existing attendance system using the official school application.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec" target="_blank" rel="noopener noreferrer">Open Attendance Dashboard <span class="arrow">→</span></a>
-        <a class="btn secondary" href="https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec?page=dailywork" target="_blank" rel="noopener noreferrer">Daily Work</a>
-      </div>
-      <p class="note">Secure access · Existing Google Apps Script backend · School data remains in Google Sheets</p>
-    </section>
+    <img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjR9cK7_BjbUQ4THtiR6iLjRdc3TN7o8kTPD7k91b70ixGvhTAdEYFVOnoN1TlSB2LZEX_PNoBOKDOyYtg94vVlATxh7jpWk6ngIY45Ym4S7RzwvnrEyWDDeGX5DkDqfIDCqmXcOEqjZ0x-9xaWyLZ3XOGWeb-I7mc7s93BDsynlqGNuEBRVY0zfg6akWg/s1111/CYIS%20Png.png" alt="CYIS logo">
+    <p>Opening CYIS Attendance Login…</p>
+    <a href="https://script.google.com/macros/s/AKfycbwutnsscCMQ0O3Pz3cqVfj0UuWAcmO_YxuoSUUTd19fdNyPplCE16IopE3iS3MczDJA/exec">Click here if you are not redirected automatically.</a>
   </main>
-
-  <footer>
-    <span>© <span id="year"></span> Chann Yun International School (CYIS)</span>
-    <span>Education · Innovation · Excellence</span>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
