@@ -4,11 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#031a3b">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CYIS Attendance">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="description" content="Chann Yun International School - School Management System">
   <title>CYIS | School Management System</title>
 
@@ -152,24 +147,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-
-    /* PWA install assistant */
-    #install-guide { position:fixed; inset:0; z-index:20; display:none; place-items:center; padding:18px; background:rgba(1,12,30,.72); backdrop-filter:blur(12px); }
-    #install-guide.show { display:grid; }
-    .install-card { width:min(100%,430px); max-height:90dvh; overflow:auto; border:1px solid rgba(255,255,255,.24); border-radius:26px; padding:24px; color:#10233e; background:linear-gradient(155deg,#fff,#edf6ff); box-shadow:0 24px 90px rgba(0,0,0,.4); text-align:center; animation:content-arrive .35s ease both; }
-    .install-logo { width:82px;height:82px;object-fit:contain;border-radius:22px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(0,80,180,.18); }
-    .install-card h2 { margin:8px 0;color:#07356e;font-size:24px; }
-    .install-card p { margin:8px 0 16px;color:#52657e;line-height:1.55;font-size:14px; }
-    .install-step { display:flex;align-items:center;gap:12px;text-align:left;padding:12px;margin:9px 0;border:1px solid #d7e7fa;border-radius:15px;background:#fff; }
-    .step-no { flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#0969d7;color:#fff;font-weight:800; }
-    .step-copy {font-size:14px;color:#17375d;line-height:1.4}.step-copy strong{display:block;color:#082e61}
-    .install-primary,.install-secondary { width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:750;cursor:pointer; }
-    .install-primary {color:#fff;background:linear-gradient(100deg,#0878e8,#064da8);box-shadow:0 8px 20px rgba(5,91,190,.22);}
-    .install-secondary {margin-top:9px;color:#31506f;background:#e6eff9;}
-    .share-mark {display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#eaf3ff;color:#0873dc;font-weight:900;margin:0 3px;}
-    .install-note {font-size:11px!important;margin-top:12px!important;color:#74849a!important;}
-    @media (display-mode:standalone) { #install-guide { display:none!important; } }
-
     noscript { position: fixed; z-index: 5; inset: auto 12px 12px; padding: 12px; border-radius: 8px; color: #fff; background: #102a43; }
   </style>
 </head>
@@ -195,82 +172,14 @@
     referrerpolicy="strict-origin-when-cross-origin"
   ></iframe>
 
-
-  <section id="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-title">
-    <div class="install-card">
-      <img class="install-logo" src="/cyis-icon.svg" alt="CYIS icon">
-      <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:#0871d7">CHANN YUN INTERNATIONAL SCHOOL</div>
-      <h2 id="install-title">Install CYIS Attendance</h2>
-      <p id="install-description">Add CYIS to your Home Screen for quick access like an app.</p>
-      <div id="ios-instructions">
-        <div class="install-step"><span class="step-no">1</span><div class="step-copy"><strong>Tap the Share button</strong>In Safari, tap the Share icon <span class="share-mark">↑</span> at the bottom.</div></div>
-        <div class="install-step"><span class="step-no">2</span><div class="step-copy"><strong>Choose Add to Home Screen</strong>Scroll the Share menu and select “Add to Home Screen”.</div></div>
-        <div class="install-step"><span class="step-no">3</span><div class="step-copy"><strong>Tap Add</strong>Confirm the name “CYIS Attendance”, then tap Add.</div></div>
-        <p class="install-note">iPhone note: installation must be confirmed by you in Safari. This website cannot add itself automatically.</p>
-      </div>
-      <button id="install-action" class="install-primary" type="button">How to Install</button>
-      <button id="install-later" class="install-secondary" type="button">Continue to CYIS</button>
-    </div>
-  </section>
-
   <noscript>Please enable JavaScript to use CYIS School Management System.</noscript>
   <script>
     (() => {
       const frame = document.getElementById('cyis-app');
       const splash = document.getElementById('splash');
-      const guide = document.getElementById('install-guide');
-      const iosSteps = document.getElementById('ios-instructions');
-      const action = document.getElementById('install-action');
-      const later = document.getElementById('install-later');
-      const description = document.getElementById('install-description');
-      const KEY = 'cyis_pwa_install_guide_dismissed_v1';
-      let deferredPrompt = null;
       let hasRevealed = false;
-      const ua = navigator.userAgent || '';
-      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isSafari = /^((?!chrome|android|crios|fxios|edgios|opr).)*safari/i.test(ua);
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-      const isAndroid = /Android/i.test(ua);
 
-      function closeGuide() {
-        guide.classList.remove('show');
-        try { localStorage.setItem(KEY, '1'); } catch (_) {}
-      }
-      later.addEventListener('click', closeGuide);
-      guide.addEventListener('click', e => { if (e.target === guide) closeGuide(); });
-
-      if (isIOS && !isStandalone) {
-        iosSteps.hidden = false;
-        if (!isSafari) {
-          description.textContent = 'For the best installation experience, open this link in Safari, then follow the steps below.';
-          action.textContent = 'Open in Safari';
-          action.addEventListener('click', () => { description.textContent = 'Please open this same CYIS link in Safari. Then tap Share and choose Add to Home Screen.'; });
-        } else {
-          action.textContent = 'Got it — Show Steps';
-          action.addEventListener('click', () => {
-            document.getElementById('ios-instructions').scrollIntoView({behavior:'smooth',block:'center'});
-          });
-        }
-      } else {
-        iosSteps.hidden = true;
-        action.textContent = 'Install CYIS';
-      }
-
-      window.addEventListener('beforeinstallprompt', event => {
-        event.preventDefault();
-        deferredPrompt = event;
-        if (!isStandalone && !isIOS) {
-          action.onclick = async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            closeGuide();
-          };
-        }
-      });
-      window.addEventListener('appinstalled', closeGuide);
-
+      // Reveal the existing Apps Script login only after its iframe finishes loading.
       frame.addEventListener('load', () => {
         if (hasRevealed) return;
         hasRevealed = true;
@@ -278,15 +187,8 @@
           frame.classList.add('ready');
           splash.classList.add('hide');
           window.setTimeout(() => splash.remove(), 850);
-          let dismissed = false;
-          try { dismissed = localStorage.getItem(KEY) === '1'; } catch (_) {}
-          if (!isStandalone && !dismissed) window.setTimeout(() => guide.classList.add('show'), 450);
         }, 900);
       });
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('PWA service worker:', err)));
-      }
     })();
   </script>
 </body>
