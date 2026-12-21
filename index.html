@@ -7,8 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CYIS Attendance">
-  <meta property="og:title" content="CYIS Attendance">
-  <meta property="og:site_name" content="Chann Yun International School">
   <link rel="manifest" href="/manifest.json">
   <meta name="description" content="Chann Yun International School - School Management System">
   <title>CYIS | School Management System</title>
@@ -304,9 +302,9 @@
         iosSteps.hidden = false;
         document.getElementById('cyis-install-title').textContent = 'Add CYIS to Home Screen';
         document.getElementById('cyis-install-intro').textContent = iosSafari
-          ? 'In Safari, use Share → Add to Home Screen. Safari will open the native CYIS Add screen.'
-          : 'Open this link in Safari, then use Share → Add to Home Screen.';
-        installAction.textContent = 'Show final Add step';
+          ? 'Follow these steps to add CYIS Attendance to your iPhone.'
+          : 'For iPhone installation, open this same link in Safari first.';
+        installAction.textContent = 'View iPhone installation steps';
       } else if (android) {
         androidSteps.hidden = false;
         document.getElementById('cyis-install-title').textContent = 'Install CYIS App';
@@ -356,7 +354,7 @@
           // Safari's native Share/Add-to-Home-Screen sheet cannot be opened by a webpage.
           focusFinalStep(document.getElementById('cyis-ios-final-step'));
           document.getElementById('cyis-install-intro').textContent =
-            'Safari opens its native “Add to Home Screen” sheet after you choose that option. Check the CYIS Attendance name and logo, then tap Add at the top-right. iPhone requires your confirmation.';
+            'In Safari, tap Share → Add to Home Screen → Add. iPhone requires your confirmation.';
         } else if (android) {
           focusFinalStep(document.getElementById('cyis-android-final-step'));
           document.getElementById('cyis-install-intro').textContent =
