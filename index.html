@@ -192,6 +192,8 @@
     .cyis-install-primary{color:#fff;background:linear-gradient(100deg,#087de0,#064a9d);box-shadow:0 7px 18px rgba(0,79,170,.25)}
     .cyis-install-secondary{color:#254d76;background:#e1ebf7;margin-top:8px}
     .cyis-install-note{font-size:10px;line-height:1.45;color:#71849a;margin:10px 0 0}
+    .cyis-install-step.cyis-step-focus{outline:3px solid #087de0;box-shadow:0 0 0 6px rgba(8,125,224,.14);animation:cyisFocusPulse 1.15s ease-in-out 2}
+    @keyframes cyisFocusPulse{50%{background:#e7f3ff;transform:scale(1.015)}}
     #cyis-install-chip{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:none;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:10px 15px;background:#0756b5;color:#fff;font-weight:800;box-shadow:0 5px 20px rgba(0,0,0,.3);cursor:pointer}
     #cyis-install-chip.show{display:block}
     @media(display-mode:standalone){#cyis-install-chip{display:none!important}}
@@ -234,17 +236,13 @@
         <div class="cyis-install-step"><span class="cyis-install-num">1</span><span><strong>Open this link in Safari</strong><small>Use Safari on your iPhone or iPad.</small></span></div>
         <div class="cyis-install-step"><span class="cyis-install-num">2</span><span><strong>Tap the Share button</strong><small>Tap the Share icon in Safari's toolbar.</small></span></div>
         <div class="cyis-install-step"><span class="cyis-install-num">3</span><span><strong>Choose “Add to Home Screen”</strong><small>Scroll the Share menu if necessary.</small></span></div>
-        <div class="cyis-install-step"><span class="cyis-install-num">4</span><span><strong>Tap “Add”</strong><small>Confirm the CYIS Attendance name.</small></span></div>
+        <div class="cyis-install-step" id="cyis-ios-final-step"><span class="cyis-install-num">4</span><span><strong>Tap “Add”</strong><small>Confirm the CYIS Attendance name.</small></span></div>
       </div>
       <div class="cyis-install-steps" id="cyis-android-steps" hidden>
         <div class="cyis-install-step"><span class="cyis-install-num">1</span><span><strong>Open this link in Chrome</strong><small>Use Google Chrome on Android.</small></span></div>
         <div class="cyis-install-step"><span class="cyis-install-num">2</span><span><strong>Tap Install App</strong><small>Or open the Chrome ⋮ menu.</small></span></div>
         <div class="cyis-install-step"><span class="cyis-install-num">3</span><span><strong>Choose “Install app”</strong><small>If unavailable, choose “Add to Home screen”.</small></span></div>
-        <div class="cyis-install-step"><span class="cyis-install-num">4</span><span><strong>Confirm “Install”</strong><small>CYIS will appear in your apps.</small></span></div>
-      </div>
-      <div class="cyis-install-steps" id="cyis-desktop-steps" hidden>
-        <div class="cyis-install-step"><span class="cyis-install-num">1</span><span><strong>Use Chrome or Edge</strong><small>Open this portal in a supported browser.</small></span></div>
-        <div class="cyis-install-step"><span class="cyis-install-num">2</span><span><strong>Select Install</strong><small>Use the install icon or browser menu.</small></span></div>
+        <div class="cyis-install-step" id="cyis-android-final-step"><span class="cyis-install-num">4</span><span><strong>Confirm “Install”</strong><small>CYIS will appear in your apps.</small></span></div>
       </div>
       <button class="cyis-install-primary" id="cyis-install-action" type="button">Show installation steps</button>
       <button class="cyis-install-secondary" id="cyis-install-continue" type="button">Continue to CYIS</button>
@@ -297,7 +295,8 @@
       const iosSafari = ios && /Safari/i.test(ua) && !/CriOS/i.test(ua);
       const iosSteps = document.getElementById('cyis-ios-steps');
       const androidSteps = document.getElementById('cyis-android-steps');
-      const desktopSteps = document.getElementById('cyis-desktop-steps');
+      const desktopSteps = null;
+      const phoneDevice = ios || android;
 
       if (ios) {
         iosSteps.hidden = false;
@@ -312,10 +311,9 @@
         document.getElementById('cyis-install-intro').textContent = 'Add CYIS Attendance to your Android device.';
         installAction.textContent = 'Install CYIS';
       } else {
-        desktopSteps.hidden = false;
-        document.getElementById('cyis-install-title').textContent = 'Install CYIS';
-        document.getElementById('cyis-install-intro').textContent = 'Install CYIS for quick access from your computer.';
-        installAction.textContent = 'Install CYIS';
+        // Desktop users go straight to the portal; never show install UI on computers.
+        guide.remove();
+        chip.remove();
       }
 
       function dismissGuide() {
@@ -336,27 +334,36 @@
         guide.classList.remove('show');
         chip.classList.remove('show');
       });
+      function focusFinalStep(step) {
+        if (!step) return;
+        step.scrollIntoView({behavior:'smooth', block:'center'});
+        step.classList.remove('cyis-step-focus');
+        void step.offsetWidth;
+        step.classList.add('cyis-step-focus');
+      }
+
       installAction.addEventListener('click', async () => {
-        if (deferredInstallPrompt) {
+        if (android && deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           try { await deferredInstallPrompt.userChoice; } catch (_) {}
           deferredInstallPrompt = null;
           dismissGuide();
-        } else if (ios) {
-          iosSteps.scrollIntoView({behavior:'smooth', block:'center'});
+          return;
+        }
+        if (ios) {
+          // Safari's native Share/Add-to-Home-Screen sheet cannot be opened by a webpage.
+          focusFinalStep(document.getElementById('cyis-ios-final-step'));
           document.getElementById('cyis-install-intro').textContent =
-            'Safari → Share → Add to Home Screen → Add. iPhone requires you to confirm Add.';
+            'In Safari, tap Share → Add to Home Screen → Add. iPhone requires your confirmation.';
         } else if (android) {
-          androidSteps.scrollIntoView({behavior:'smooth', block:'center'});
+          focusFinalStep(document.getElementById('cyis-android-final-step'));
           document.getElementById('cyis-install-intro').textContent =
-            'If no prompt appears, open Chrome ⋮ → Install app or Add to Home screen.';
-        } else {
-          desktopSteps.scrollIntoView({behavior:'smooth', block:'center'});
+            'If no prompt appears, open Chrome ⋮ → Install app → Install.';
         }
       });
 
       function maybeShowPwaGuide() {
-        if (guideTriggered || standalone) return;
+        if (guideTriggered || standalone || !phoneDevice) return;
         guideTriggered = true;
         let dismissed = false;
         try { dismissed = localStorage.getItem(pwaKey) === '1'; } catch (_) {}
